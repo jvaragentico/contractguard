@@ -1,0 +1,235 @@
+{
+  "schema": "contractguard.report/v1",
+  "run_id": "20261218-154109-c7",
+  "written": "2026-12-18 15:42 UTC",
+  "chain": "polygon",
+  "address": "0xf4d55360aa80ee4982e91c7b015fbd37dcceff35",
+  "contract": {
+    "name": null,
+    "symbol": "SKUUB",
+    "decimals": 8,
+    "total_supply_raw": 1000000000000000000,
+    "is_verified": false,
+    "is_proxy": false,
+    "proxy_type": null,
+    "implementation": null,
+    "source_provider": "none",
+    "compiler_version": null,
+    "liquidity_usd": 0.5166516928190045,
+    "pairs": [
+      {
+        "pool": "0x28f0c7b42740f7534cf984d027bfce7207d5e1bf",
+        "dex": "quickswap",
+        "kind": "v2",
+        "reserve_in_usd": 0.5166516928190045,
+        "reserve_token_raw": 288255351226074274452,
+        "token_balance_raw": 288255351226074274452
+      }
+    ]
+  },
+  "summary": {
+    "P0": 1,
+    "P1": 0,
+    "P2": 1,
+    "P3": 1,
+    "P4": 0,
+    "total": 3,
+    "confirmed": 1,
+    "hypotheses": 2,
+    "potential": 0,
+    "informational": 0
+  },
+  "findings": [
+    {
+      "code": "TOK-01",
+      "title": "Pair balance exceeds total supply (reflection rate broken)",
+      "severity": "P0",
+      "confidence": "confirmed",
+      "status": "confirmed",
+      "category": "token",
+      "module": "",
+      "contract_address": "0xf4d55360aa80ee4982e91c7b015fbd37dcceff35",
+      "function_name": "balanceOf",
+      "lines": [],
+      "description": "balanceOf(pair) = 2,882,553,512,260.7427 is larger than totalSupply = 10,000,000,000.0000. The reflected-to-actual conversion is wrong: the pair claims more of the token than exists, and one sync() bakes that phantom reserve into the pool.",
+      "why_matters": "A _rOwned/_rTotal split token where a public path converts in the wrong direction (raw vs scaled) or where an outsider can move _tTotal without holding a balance; balanceOf(pair) > totalSupply() is the smoking gun.",
+      "preconditions": "Token exposes a public accounting path whose reflected/actual conversion can drift (e.g. _rOwned/_rTotal split) and a V2 pair holds the token.",
+      "tx_sequence": "1. Read token.balanceOf(pair) -> 2,882,553,512,260.7427; 2. call pair.sync() -> reserves snap to balanceOf(pair) and the phantom balance becomes the price; 3. swap/skim against the pool.",
+      "economic_impact": "Pool reserves now exceed real supply; any swap/skim/sync touching the pool prices the token from a phantom balance (liquidity USD read: 0.5166516928190045).",
+      "expected": "balanceOf(pair) <= totalSupply()",
+      "observed": "balanceOf(pair)=2,882,553,512,260.7427 > totalSupply=10,000,000,000.0000",
+      "remediation": "Convert through one function pair (tokenFromReflection/reflectionFromToken) with rounding that always favours the protocol, and require _rOwned[account] <= _rTotal.",
+      "evidence": {
+        "pool": "0x28f0c7b42740f7534cf984d027bfce7207d5e1bf",
+        "dex": "quickswap",
+        "reserve_in_usd": 0.5166516928190045,
+        "recorded_reserve_raw": 288255351226074274452,
+        "token_balance_raw": 288255351226074274452,
+        "total_supply_raw": 1000000000000000000,
+        "recorded_reserve": "2,882,553,512,260.7427",
+        "token_balance": "2,882,553,512,260.7427",
+        "total_supply": "10,000,000,000.0000",
+        "pair_functions.sync": true,
+        "pair_functions.skim": true,
+        "pair_functions.swap": true,
+        "pair_functions.mint": true,
+        "pair_functions.burn": true,
+        "pair_functions.getReserves": true,
+        "liquidity_readable": true,
+        "token_side_usd": 0.0,
+        "gap_bps": 0.0,
+        "gap_tokens": 0.0,
+        "reflection_source": false,
+        "source_lines": []
+      },
+      "references": [
+        "platform:onchain-eth_call",
+        "rule:TOK-01"
+      ],
+      "ai_notes": "Confirmed by direct on-chain evidence; AI note adds no new claims."
+    },
+    {
+      "code": "GEN-11",
+      "title": "Mythril SWC-101: The arithmetic operator can underflow. It is possible to cause an integer overflow or unde",
+      "severity": "P2",
+      "confidence": "low",
+      "status": "hypothesis",
+      "category": "general",
+      "module": "E_general",
+      "contract_address": "0xf4d55360aa80ee4982e91c7b015fbd37dcceff35",
+      "function_name": "transfer(address,uint256) or many_msg_babbage(bytes1)",
+      "lines": [],
+      "description": "Symbolic execution (Mythril) reports SWC-101 at PC 923 in transfer(address,uint256) or many_msg_babbage(bytes1): The arithmetic operator can underflow. It is possible to cause an integer overflow or underflow in the arithmetic operation.",
+      "why_matters": "Unchecked arithmetic or truncated math can produce wrong balances.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Use checked math with explicit bounds and normalize decimals.",
+      "evidence": {
+        "tool": "mythril",
+        "swc_id": 101,
+        "severity": "High",
+        "function": "transfer(address,uint256) or many_msg_babbage(bytes1)",
+        "pc": "923"
+      },
+      "references": [
+        "tool:mythril",
+        "swc:101"
+      ],
+      "ai_notes": "Status stays hypothesis until the generated test reproduces it on a fork."
+    },
+    {
+      "code": "GEN-10",
+      "title": "Mythril SWC-115: Use of tx.origin as a part of authorization control. The tx.origin environment variable ha",
+      "severity": "P3",
+      "confidence": "low",
+      "status": "hypothesis",
+      "category": "general",
+      "module": "E_general",
+      "contract_address": "0xf4d55360aa80ee4982e91c7b015fbd37dcceff35",
+      "function_name": "transfer(address,uint256) or many_msg_babbage(bytes1)",
+      "lines": [],
+      "description": "Symbolic execution (Mythril) reports SWC-115 at PC 837 in transfer(address,uint256) or many_msg_babbage(bytes1): Use of tx.origin as a part of authorization control. The tx.origin environment variable has been found to influence a control flow decision. Note that using tx.origin as a security control might cause a situation where a user inadvertently authorizes a smart contract to perform an action on their behalf. It is recommended to use msg.sender instead.",
+      "why_matters": "tx.origin authorization is phishable through an intermediate contract.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Use msg.sender for authorization.",
+      "evidence": {
+        "tool": "mythril",
+        "swc_id": 115,
+        "severity": "Low",
+        "function": "transfer(address,uint256) or many_msg_babbage(bytes1)",
+        "pc": "837"
+      },
+      "references": [
+        "tool:mythril",
+        "swc:115"
+      ],
+      "ai_notes": "Status stays hypothesis until the generated test reproduces it on a fork."
+    }
+  ],
+  "tests": [
+    {
+      "finding_code": "TOK-01",
+      "kind": "foundry",
+      "name": "TOK01_ReflectionRate_Test",
+      "file_path": "/home/max/contractguard/data/runs/20261218-154109-c7/foundry/test/Generated.t.sol",
+      "source": "// SPDX-License-Identifier: MIT\n// Generated by ContractGuard — deterministic fork reproduction tests.\npragma solidity ^0.8.20;\n\ninterface Vm {\n    function prank(address) external;\n    function warp(uint256) external;\n    function roll(uint256) external;\n}\n\ninterface IERC20 {\n    function balanceOf(address) external view returns (uint256);\n    function totalSupply() external view returns (uint256);\n    function decimals() external view returns (uint8);\n    function transfer(address, uint256) external returns (bool);\n}\n\ninterface IUniswapV2Pair {\n    function token0() external view returns (address);\n    function token1() external view returns (address);\n    function getReserves() external view returns (uint112 reserve0, uint112 reserve1, uint32 blockTimestampLast);\n    function sync() external;\n    function skim(address) external;\n}\n\ncontract CGTestBase {\n    Vm constant vm = Vm(address(uint160(uint256(keccak256(\"hevm cheat code\")))));\n    event log_named_uint(string key, uint256 val);\n    event log_named_address(string key, address val);\n    event log_named_string(string key, string val);\n    event log(string);\n\n    function assertTrue(bool cond, string memory msg) internal pure { require(cond, msg); }\n    function assertEq(uint256 a, uint256 b, string memory msg) internal pure { require(a == b, msg); }\n    function assertGt(uint256 a, uint256 b, string memory msg) internal pure { require(a > b, msg); }\n    function assertGe(uint256 a, uint256 b, string memory msg) internal pure { require(a >= b, msg); }\n    function assertLe(uint256 a, uint256 b, string memory msg) internal pure { require(a <= b, msg); }\n}\n\ncontract TOK01_ReflectionRate_Test is CGTestBase {\n    IERC20 constant TOKEN = IERC20(0xf4D55360aA80ee4982E91c7b015FBd37DCcEff35);\n    IUniswapV2Pair constant PAIR = IUniswapV2Pair(0x28F0C7B42740f7534cf984D027BFce7207D5e1bF);\n\n    function test_TOK01_balanceOfPairExceedsTotalSupply() public {\n        uint256 bal = TOKEN.balanceOf(0x28F0C7B42740f7534cf984D027BFce7207D5e1bF);\n        uint256 ts = TOKEN.totalSupply();\n        emit log_named_uint(\"balanceOf(pair)\", bal);\n        emit log_named_uint(\"totalSupply\", ts);\n        assertGt(bal, ts, \"balanceOf(pair) > totalSupply (reflection conversion broken)\");\n    }\n\n    function test_TOK01_syncBakesPhantomReserve() public {\n        uint256 bal = TOKEN.balanceOf(0x28F0C7B42740f7534cf984D027BFce7207D5e1bF);\n        address t0 = PAIR.token0();\n        (uint112 r0, uint112 r1, ) = PAIR.getReserves();\n        uint256 beforeSide = t0 == 0xf4D55360aA80ee4982E91c7b015FBd37DCcEff35 ? uint256(r0) : uint256(r1);\n        emit log_named_uint(\"reserve_token_before_sync\", beforeSide);\n        PAIR.sync();\n        (uint112 s0, uint112 s1, ) = PAIR.getReserves();\n        uint256 afterSide = t0 == 0xf4D55360aA80ee4982E91c7b015FBd37DCcEff35 ? uint256(s0) : uint256(s1);\n        emit log_named_uint(\"reserve_token_after_sync\", afterSide);\n        assertEq(afterSide, bal, \"sync() sets reserve to phantom balanceOf(pair)\");\n    }\n}\n",
+      "status": "passed",
+      "passed": true,
+      "output": "Compiling 1 files with Solc 0.8.33\nSolc 0.8.33 finished in 6.44ms\nCompiler run successful with warnings:\nWarning (2319): This declaration shadows a builtin symbol.\n  --> test/Generated.t.sol:33:36:\n   |\n33 |     function assertTrue(bool cond, string memory msg) internal pure { require(cond, msg); }\n   |                                    ^^^^^^^^^^^^^^^^^\n\nWarning (2319): This declaration shadows a builtin symbol.\n  --> test/Generated.t.sol:34:45:\n   |\n34 |     function assertEq(uint256 a, uint256 b, string memory msg) internal pure { require(a == b, msg); }\n   |                                             ^^^^^^^^^^^^^^^^^\n\nWarning (2319): This declaration shadows a builtin symbol.\n  --> test/Generated.t.sol:35:45:\n   |\n35 |     function assertGt(uint256 a, uint256 b, string memory msg) internal pure { require(a > b, msg); }\n   |                                             ^^^^^^^^^^^^^^^^^\n\nWarning (2319): This declaration shadows a builtin symbol.\n  --> test/Generated.t.sol:36:45:\n   |\n36 |     function assertGe(uint256 a, uint256 b, string memory msg) internal pure { require(a >= b, msg); }\n   |                                             ^^^^^^^^^^^^^^^^^\n\nWarning (2319): This declaration shadows a builtin symbol.\n  --> test/Generated.t.sol:37:45:\n   |\n37 |     function assertLe(uint256 a, uint256 b, string memory msg) internal pure { require(a <= b, msg); }\n   |                                             ^^^^^^^^^^^^^^^^^\n\n\nRan 2 tests for test/Generated.t.sol:TOK01_ReflectionRate_Test\n[PASS] test_TOK01_balanceOfPairExceedsTotalSupply() (gas: 15647)\nLogs:\n  balanceOf(pair): 288255351226074274452\n  totalSupply: 1000000000000000000\n\n[PASS] test_TOK01_syncBakesPhantomReserve() (gas: 84057)\nLogs:\n  reserve_token_before_sync: 288255351226074274452\n  reserve_token_after_sync: 288255351226074274452\n\nSuite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.46s (970.98ms CPU time)\n\nRan 1 test suite in 1.46s (1.46s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)\n",
+      "duration_ms": 1829
+    },
+    {
+      "finding_code": "TOK-01",
+      "kind": "echidna",
+      "name": "CGInvariants",
+      "file_path": "/home/max/contractguard/data/runs/20261218-154109-c7/echidna/Harness.sol",
+      "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ninterface IERC20X {\n    function balanceOf(address) external view returns (uint256);\n    function totalSupply() external view returns (uint256);\n}\n\ninterface IUniswapPairX {\n    function getReserves() external view returns (uint112, uint112, uint32);\n    function token0() external view returns (address);\n}\n\ncontract CGInvariants {\n    IERC20X constant TOKEN = IERC20X(0xf4D55360aA80ee4982E91c7b015FBd37DCcEff35);\n    IUniswapPairX constant PAIR = IUniswapPairX(0x28F0C7B42740f7534cf984D027BFce7207D5e1bF);\n\n    // Invariant: the pair cannot claim more of the token than totalSupply.\n    function echidna_pair_balance_le_supply() public view returns (bool) {\n        return TOKEN.balanceOf(0x28F0C7B42740f7534cf984D027BFce7207D5e1bF) <= TOKEN.totalSupply();\n    }\n\n    // Invariant: the pair's token reserve never exceeds the token's total supply.\n    function echidna_reserve_le_supply() public view returns (bool) {\n        (uint112 r0, uint112 r1, ) = PAIR.getReserves();\n        uint256 side = PAIR.token0() == 0xf4D55360aA80ee4982E91c7b015FBd37DCcEff35 ? uint256(r0) : uint256(r1);\n        return side <= TOKEN.totalSupply();\n    }\n}\n",
+      "status": "failed",
+      "passed": false,
+      "output": "crytic-compile not installed or not found in PATH. To install it, run:\n   pip install crytic-compile\n",
+      "duration_ms": 14
+    }
+  ],
+  "tools": [
+    {
+      "tool": "slither",
+      "command": "",
+      "status": "skipped",
+      "duration_ms": 0,
+      "output_path": null,
+      "summary": {
+        "detectors": 0,
+        "solc": null
+      }
+    },
+    {
+      "tool": "mythril",
+      "command": "/home/max/contractguard/.venv-myth2/bin/myth analyze -f /home/max/contractguard/data/runs/20261218-154109-c7/mythril/runtime.bin --bin-runtime -o text --execution-timeout 90",
+      "status": "ok",
+      "duration_ms": 92880,
+      "output_path": "/home/max/contractguard/data/runs/20261218-154109-c7/mythril/mythril_report.txt",
+      "summary": {
+        "issues": 3
+      }
+    },
+    {
+      "tool": "foundry",
+      "command": "/home/max/.foundry/bin/forge test --root /home/max/contractguard/data/runs/20261218-154109-c7/foundry --use /home/max/contractguard/tools/solc/solc-0.8.33-arm --fork-url https://polygon.drpc.org -vv",
+      "status": "passed",
+      "duration_ms": 1829,
+      "output_path": "/home/max/contractguard/data/runs/20261218-154109-c7/foundry/test/Generated.t.sol",
+      "summary": {
+        "pass": 2,
+        "fail": 0
+      }
+    },
+    {
+      "tool": "echidna",
+      "command": "/home/max/contractguard/tools/echidna /home/max/contractguard/data/runs/20261218-154109-c7/echidna/Harness.sol --contract CGInvariants --config /home/max/contractguard/data/runs/20261218-154109-c7/echidna/echidna.yaml --format text --rpc-url https://polygon.drpc.org",
+      "status": "failed",
+      "duration_ms": 14,
+      "output_path": "/home/max/contractguard/data/runs/20261218-154109-c7/echidna/echidna.log",
+      "summary": {}
+    }
+  ],
+  "ai": {
+    "provider": "heuristic (deterministic, no external model)",
+    "summary": "3 findings: 1 confirmed, 2 hypotheses, 0 potential risks. Confidence was not promoted by AI.",
+    "invariants": [
+      "pair_balance_of(token) <= totalSupply(token); after sync(), reserve(token) == balanceOf(pair) without exceeding supply"
+    ]
+  },
+  "sections": [
+    "confirmed",
+    "hypothesis",
+    "potential",
+    "info"
+  ]
+}

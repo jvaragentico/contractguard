@@ -1,0 +1,34 @@
+# Backend image (API or worker): python 3.12 + slither + echidna + foundry + solc.
+# NOTE: built/tested locally without Docker daemon; validate with `docker compose build` on a Docker host.
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl ca-certificates git build-essential && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY backend/requirements.txt backend/requirements.txt
+RUN pip install --no-cache-dir -r backend/requirements.txt && pip install --no-cache-dir 'psycopg[binary]>=3.2'
+
+# echidna (arch-aware) + foundry + solc
+RUN ARCH=$(dpkg --print-architecture) && \
+    if [ "$ARCH" = "arm64" ]; then E=echidna-2.4.0-aarch64-linux.tar.gz; else E=echidna-2.4.0-x86_64-linux.tar.gz; fi && \
+    curl -sL "https://github.com/crytic/echidna/releases/download/v2.4.0/$E" -o /tmp/e.tgz && \
+    tar xzf /tmp/e.tgz -C /usr/local/bin && chmod +x /usr/local/bin/echidna && rm /tmp/e.tgz
+RUN curl -sL https://foundry.paradigm.xyz | bash && /root/.foundry/bin/foundryup
+ENV PATH="/root/.foundry/bin:$PATH"
+
+# solc: native arm binary for arm64, static amd64 binary for x86_64
+RUN mkdir -p /app/tools/solc && \
+    if [ "$(dpkg --print-architecture)" = "arm64" ]; then \
+      curl -sL https://github.com/argotorg/solidity/releases/download/v0.8.33/solc-static-linux-arm -o /app/tools/solc/solc-0.8.33 && \
+    else \
+      curl -sL https://github.com/argotorg/solidity/releases/download/v0.8.33/solc-static-linux -o /app/tools/solc/solc-0.8.33 && \
+    fi && chmod +x /app/tools/solc/solc-0.8.33
+ENV CG_SOLC=/app/tools/solc/solc-0.8.33 CG_ECHIDNA_BIN=/usr/local/bin/echidna
+
+COPY backend backend
+ENV CG_DATA_DIR=/data PYTHONPATH=/app/backend
+RUN mkdir -p /data
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--app-dir", "/app/backend"]

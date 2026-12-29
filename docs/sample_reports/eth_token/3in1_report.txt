@@ -1,0 +1,455 @@
+================================================================================================
+CONTRACTGUARD — 3-IN-1 SECURITY REPORT  (platform + slither + mythril)
+================================================================================================
+run      : 20261218-154256-c8
+written  : 2026-12-18 15:44 UTC
+contract : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+chain    : ethereum   (chain_id 1)
+explorer : https://etherscan.io/address/0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+depth    : standard
+summary  : P0=0  P1=0  P2=2  P3=0  P4=9
+status   : hypothesis=2  info=9
+
+NOTE: confirmed = backed by on-chain evidence or an executed fork test; hypotheses are static/AI
+      reasoning not yet reproduced. No exploit, test result or loss estimate is fabricated.
+
+================================================================================================
+
+SECTION 1/3 — PLATFORM REPORT (ContractGuard)
+================================================================================================
+================================================================================================
+run      : 20261218-154256-c8
+written  : 2026-12-18 15:44 UTC
+token    : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+chain    : ethereum
+link     : https://etherscan.io/address/0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+
+P2 — MEDIUM  (2)
+
+1) [P2] MEDIUM — Mythril SWC-101: The arithmetic operator can underflow. It is possible to cause an integer overflow or unde
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-11 — Integer / precision error (catalog default P2)
+   confidence   : hypothesis (low)
+   function     : name()
+   Symbolic execution (Mythril) reports SWC-101 at PC 1671 in name(): The arithmetic operator
+   can underflow. It is possible to cause an integer overflow or underflow in the arithmetic
+   operation.
+   why it matters: Unchecked arithmetic or truncated math can produce wrong balances.
+   fix: Use checked math with explicit bounds and normalize decimals.
+   ai note: Status stays hypothesis until the generated test reproduces it on a fork.
+   evidence:
+     tool = mythril
+     swc_id = 101
+     severity = High
+     function = name()
+     pc = 1671
+
+2) [P2] MEDIUM — Mythril SWC-101: The arithmetic operator can underflow. It is possible to cause an integer overflow or unde
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-11 — Integer / precision error (catalog default P2)
+   confidence   : hypothesis (low)
+   function     : symbol() or link_classic_internal(uint64,int64)
+   Symbolic execution (Mythril) reports SWC-101 at PC 1671 in symbol() or
+   link_classic_internal(uint64,int64): The arithmetic operator can underflow. It is possible
+   to cause an integer overflow or underflow in the arithmetic operation.
+   why it matters: Unchecked arithmetic or truncated math can produce wrong balances.
+   fix: Use checked math with explicit bounds and normalize decimals.
+   ai note: Status stays hypothesis until the generated test reproduces it on a fork.
+   evidence:
+     tool = mythril
+     swc_id = 101
+     severity = High
+     function = symbol() or link_classic_internal(uint64,int64)
+     pc = 1671
+
+P4 — INFO  (9)
+
+3) [P4] INFO — Slither pragma: 4 different versions of Solidity are used:
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-14 — Static analyzer observation (Slither) (catalog default P4)
+   confidence   : info (high)
+   lines        : 2,4
+   4 different versions of Solidity are used:
+           - Version constraint >=0.8.4 is used by:
+                   ->=0.8.4 (@openzeppelin/contracts/interfaces/draft-IERC6093.sol#4)
+           - Version constraint ^0.8.20 is used by:
+                   -^0.8.20 (@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+                   -^0.8.20 (@openzeppelin/contracts/utils/Context.sol#4)
+                   -^0.8.20 (contracts/sample.sol#2)
+           - Version constraint >=0.4.16 is used by:
+                   ->=0.4.16 (@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+           - Version constraint >=0.6.2 is used by:
+                   ->=0.6.2
+   (@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+   why it matters: Informational observation reported by Slither; not a vulnerability by
+   itself.
+   fix: Review and address if relevant to the deployment context.
+   evidence:
+     tool = slither
+     check = pragma
+     impact = Informational
+     confidence = High
+     element_names = [">=0.8.4", "^0.8.20", "^0.8.20", "^0.8.20", ">=0.4.16", ">=0.6.2"]
+     element_types = ["pragma", "pragma", "pragma", "pragma", "pragma", "pragma"]
+
+4) [P4] INFO — Slither dead-code: Context._contextSuffixLength() (@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be r
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-14 — Static analyzer observation (Slither) (catalog default P4)
+   confidence   : info (medium)
+   function     : _contextSuffixLength
+   lines        : 25,26,27
+   Context._contextSuffixLength() (@openzeppelin/contracts/utils/Context.sol#25-27) is never
+   used and should be removed
+   why it matters: Informational observation reported by Slither; not a vulnerability by
+   itself.
+   fix: Review and address if relevant to the deployment context.
+   evidence:
+     tool = slither
+     check = dead-code
+     impact = Informational
+     confidence = Medium
+     element_names = ["_contextSuffixLength"]
+     element_types = ["function"]
+
+5) [P4] INFO — Slither dead-code: ERC20._burn(address,uint256) (@openzeppelin/contracts/token/ERC20/ERC20.sol#229-234) is never used and should 
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-14 — Static analyzer observation (Slither) (catalog default P4)
+   confidence   : info (medium)
+   function     : _burn
+   lines        : 229,230,231,232,233,234
+   ERC20._burn(address,uint256) (@openzeppelin/contracts/token/ERC20/ERC20.sol#229-234) is
+   never used and should be removed
+   why it matters: Informational observation reported by Slither; not a vulnerability by
+   itself.
+   fix: Review and address if relevant to the deployment context.
+   evidence:
+     tool = slither
+     check = dead-code
+     impact = Informational
+     confidence = Medium
+     element_names = ["_burn"]
+     element_types = ["function"]
+
+6) [P4] INFO — Slither dead-code: Context._msgData() (@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-14 — Static analyzer observation (Slither) (catalog default P4)
+   confidence   : info (medium)
+   function     : _msgData
+   lines        : 21,22,23
+   Context._msgData() (@openzeppelin/contracts/utils/Context.sol#21-23) is never used and
+   should be removed
+   why it matters: Informational observation reported by Slither; not a vulnerability by
+   itself.
+   fix: Review and address if relevant to the deployment context.
+   evidence:
+     tool = slither
+     check = dead-code
+     impact = Informational
+     confidence = Medium
+     element_names = ["_msgData"]
+     element_types = ["function"]
+
+7) [P4] INFO — Slither solc-version: Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-14 — Static analyzer observation (Slither) (catalog default P4)
+   confidence   : info (high)
+   lines        : 2,4
+   Version constraint ^0.8.20 contains known severe issues
+   (https://solidity.readthedocs.io/en/latest/bugs.html)
+           - VerbatimInvalidDeduplication
+           - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+           - MissingSideEffectsOnSelectorAccess.
+   It is used by:
+           - ^0.8.20 (@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+           - ^0.8.20 (@openzeppelin/contracts/utils/Context.sol#4)
+           - ^0.8.20 (contracts/sample.sol#2)
+   why it matters: Informational observation reported by Slither; not a vulnerability by
+   itself.
+   fix: Review and address if relevant to the deployment context.
+   evidence:
+     tool = slither
+     check = solc-version
+     impact = Informational
+     confidence = High
+     element_names = ["^0.8.20", "^0.8.20", "^0.8.20"]
+     element_types = ["pragma", "pragma", "pragma"]
+
+8) [P4] INFO — Slither solc-version: Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-14 — Static analyzer observation (Slither) (catalog default P4)
+   confidence   : info (high)
+   lines        : 4
+   Version constraint >=0.8.4 contains known severe issues
+   (https://solidity.readthedocs.io/en/latest/bugs.html)
+           - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+           - MissingSideEffectsOnSelectorAccess
+           - AbiReencodingHeadOverflowWithStaticArrayCleanup
+           - DirtyBytesArrayToStorage
+           - DataLocationChangeInInternalOverride
+           - NestedCalldataArrayAbiReencodingSizeValidation
+           - SignedImmutables.
+   It is used by:
+           - >=0.8.4 (@openzeppelin/contracts/interfaces/draft-IERC6093.sol#4)
+   why it matters: Informational observation reported by Slither; not a vulnerability by
+   itself.
+   fix: Review and address if relevant to the deployment context.
+   evidence:
+     tool = slither
+     check = solc-version
+     impact = Informational
+     confidence = High
+     element_names = [">=0.8.4"]
+     element_types = ["pragma"]
+
+9) [P4] INFO — Slither solc-version: Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-14 — Static analyzer observation (Slither) (catalog default P4)
+   confidence   : info (high)
+   lines        : 4
+   Version constraint >=0.6.2 contains known severe issues
+   (https://solidity.readthedocs.io/en/latest/bugs.html)
+           - MissingSideEffectsOnSelectorAccess
+           - AbiReencodingHeadOverflowWithStaticArrayCleanup
+           - DirtyBytesArrayToStorage
+           - NestedCalldataArrayAbiReencodingSizeValidation
+           - ABIDecodeTwoDimensionalArrayMemory
+           - KeccakCaching
+           - EmptyByteArrayCopy
+           - DynamicArrayCleanup
+           - MissingEscapingInFormatting
+           - ArraySliceDynamicallyEncodedBaseType
+           - ImplicitConstructorCallvalueCheck
+           - TupleAssignmentMultiStackSlotComponents
+           - MemoryArrayCreationOverflow.
+   It is used by:
+           - >=0.6.2 (@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+   why it matters: Informational observation reported by Slither; not a vulnerability by
+   itself.
+   fix: Review and address if relevant to the deployment context.
+   evidence:
+     tool = slither
+     check = solc-version
+     impact = Informational
+     confidence = High
+     element_names = [">=0.6.2"]
+     element_types = ["pragma"]
+
+10) [P4] INFO — Slither solc-version: Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-14 — Static analyzer observation (Slither) (catalog default P4)
+   confidence   : info (high)
+   lines        : 4
+   Version constraint >=0.4.16 contains known severe issues
+   (https://solidity.readthedocs.io/en/latest/bugs.html)
+           - DirtyBytesArrayToStorage
+           - ABIDecodeTwoDimensionalArrayMemory
+           - KeccakCaching
+           - EmptyByteArrayCopy
+           - DynamicArrayCleanup
+           - ImplicitConstructorCallvalueCheck
+           - TupleAssignmentMultiStackSlotComponents
+           - MemoryArrayCreationOverflow
+           - privateCanBeOverridden
+           - SignedArrayStorageCopy
+           - ABIEncoderV2StorageArrayWithMultiSlotElement
+           - DynamicConstructorArgumentsClippedABIV2
+           - UninitializedFunctionPointerInConstructor_0.4.x
+           - IncorrectEventSignatureInLibraries_0.4.x
+           - ExpExponentCleanup
+           - NestedArrayFunctionCallDecoder
+           - ZeroFunctionSelector.
+   It is used by:
+           - >=0.4.16 (@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+   why it matters: Informational observation reported by Slither; not a vulnerability by
+   itself.
+   fix: Review and address if relevant to the deployment context.
+   evidence:
+     tool = slither
+     check = solc-version
+     impact = Informational
+     confidence = High
+     element_names = [">=0.4.16"]
+     element_types = ["pragma"]
+
+11) [P4] INFO — Slither too-many-digits: Token.constructor() (contracts/sample.sol#7-9) uses literals with too many digits:
+
+   chain        : ethereum
+   token        : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+   liquidity    : $0   |   tier: 0 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-14 — Static analyzer observation (Slither) (catalog default P4)
+   confidence   : info (medium)
+   function     : constructor
+   lines        : 7,8,9
+   Token.constructor() (contracts/sample.sol#7-9) uses literals with too many digits:
+           - _mint(msg.sender,1000000000 * 10 ** decimals()) (contracts/sample.sol#8)
+   why it matters: Informational observation reported by Slither; not a vulnerability by
+   itself.
+   fix: Review and address if relevant to the deployment context.
+   evidence:
+     tool = slither
+     check = too-many-digits
+     impact = Informational
+     confidence = Medium
+     element_names = ["constructor", "_mint(msg.sender,1000000000 * 10 ** decimals())"]
+     element_types = ["function", "node"]
+
+
+================================================================================================
+
+SECTION 2/3 — SLITHER — STATIC ANALYSIS REPORT
+================================================================================================
+contract : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+chain    : ethereum
+ran      : 2026-12-18 15:44:45   (0.2s)
+SEVERITY SUMMARY
+------------------------------------------------------------------------------------------------
+   P0  CRITICAL     0
+   P1  HIGH         0
+   P2  MEDIUM       0
+   P3  LOW          0
+   P4  INFO         9
+   ----------------------------------------
+   total              9
+
+1) pragma  [Informational/High]  @openzeppelin/contracts/interfaces/draft-IERC6093.sol:4
+   4 different versions of Solidity are used:
+   	- Version constraint >=0.8.4 is used by:
+   		->=0.8.4 (@openzeppelin/contracts/interfaces/draft-IERC6093.sol#4)
+   	- Version constraint ^0.8.20 is used by:
+   		-^0.8.20 (@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+   		-^0.8.20 (@openzeppelin/contracts/utils/Context.sol#4)
+
+2) dead-code  [Informational/Medium]  @openzeppelin/contracts/utils/Context.sol:25,26
+   Context._contextSuffixLength() (@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+
+3) dead-code  [Informational/Medium]  @openzeppelin/contracts/token/ERC20/ERC20.sol:229,230
+   ERC20._burn(address,uint256) (@openzeppelin/contracts/token/ERC20/ERC20.sol#229-234) is never used and should be removed
+
+4) dead-code  [Informational/Medium]  @openzeppelin/contracts/utils/Context.sol:21,22
+   Context._msgData() (@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+
+5) solc-version  [Informational/High]  @openzeppelin/contracts/token/ERC20/ERC20.sol:4
+   Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+   	- VerbatimInvalidDeduplication
+   	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+   	- MissingSideEffectsOnSelectorAccess.
+   It is used by:
+   	- ^0.8.20 (@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+
+6) solc-version  [Informational/High]  @openzeppelin/contracts/interfaces/draft-IERC6093.sol:4
+   Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+   	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+   	- MissingSideEffectsOnSelectorAccess
+   	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+   	- DirtyBytesArrayToStorage
+   	- DataLocationChangeInInternalOverride
+
+7) solc-version  [Informational/High]  @openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol:4
+   Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+   	- MissingSideEffectsOnSelectorAccess
+   	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+   	- DirtyBytesArrayToStorage
+   	- NestedCalldataArrayAbiReencodingSizeValidation
+   	- ABIDecodeTwoDimensionalArrayMemory
+
+8) solc-version  [Informational/High]  @openzeppelin/contracts/token/ERC20/IERC20.sol:4
+   Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+   	- DirtyBytesArrayToStorage
+   	- ABIDecodeTwoDimensionalArrayMemory
+   	- KeccakCaching
+   	- EmptyByteArrayCopy
+   	- DynamicArrayCleanup
+
+9) too-many-digits  [Informational/Medium]  contracts/sample.sol:7,8
+   Token.constructor() (contracts/sample.sol#7-9) uses literals with too many digits:
+   	- _mint(msg.sender,1000000000 * 10 ** decimals()) (contracts/sample.sol#8)
+
+
+================================================================================================
+End of slither report
+
+================================================================================================
+
+SECTION 3/3 — MYTHRIL — SYMBOLIC EXECUTION REPORT
+================================================================================================
+contract : 0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+chain    : ethereum
+target   : deployed runtime bytecode (--bin-runtime)
+status   : ok   (94.4s)
+issues   : 2
+------------------------------------------------------------------------------------------------
+
+==== Integer Arithmetic Bugs ====
+SWC ID: 101
+Severity: High
+Contract: MAIN
+Function name: name()
+PC address: 1671
+Estimated Gas Usage: 2319 - 3261
+The arithmetic operator can underflow.
+It is possible to cause an integer overflow or underflow in the arithmetic operation. 
+--------------------
+Initial State:
+
+Account: [ATTACKER], balance: 0x0, nonce:0, storage:{}
+Account: [SOMEGUY], balance: 0x0, nonce:0, storage:{}
+
+Transaction Sequence:
+
+Caller: [CREATOR], function: name(), txdata: 0x06fdde03, value: 0x0
+
+==== Integer Arithmetic Bugs ====
+SWC ID: 101
+Severity: High
+Contract: MAIN
+Function name: symbol() or link_classic_internal(uint64,int64)
+PC address: 1671
+Estimated Gas Usage: 2362 - 3304
+The arithmetic operator can underflow.
+It is possible to cause an integer overflow or underflow in the arithmetic operation. 
+--------------------
+Initial State:
+
+Account: [ATTACKER], balance: 0x0, nonce:0, storage:{}
+Account: [SOMEGUY], balance: 0x0, nonce:0, storage:{}
+
+Transaction Sequence:
+
+Caller: [CREATOR], function: link_classic_internal(uint64,int64), txdata: 0x95d89b41, value: 0x0
+
+================================================================================================
+End of mythril report
+
+================================================================================================
+
+END OF 3-IN-1 REPORT

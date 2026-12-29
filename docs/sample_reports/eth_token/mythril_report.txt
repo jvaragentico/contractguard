@@ -1,0 +1,49 @@
+MYTHRIL — SYMBOLIC EXECUTION REPORT
+================================================================================================
+contract : 0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+chain    : ethereum
+target   : deployed runtime bytecode (--bin-runtime)
+status   : ok   (94.4s)
+issues   : 2
+------------------------------------------------------------------------------------------------
+
+==== Integer Arithmetic Bugs ====
+SWC ID: 101
+Severity: High
+Contract: MAIN
+Function name: name()
+PC address: 1671
+Estimated Gas Usage: 2319 - 3261
+The arithmetic operator can underflow.
+It is possible to cause an integer overflow or underflow in the arithmetic operation. 
+--------------------
+Initial State:
+
+Account: [ATTACKER], balance: 0x0, nonce:0, storage:{}
+Account: [SOMEGUY], balance: 0x0, nonce:0, storage:{}
+
+Transaction Sequence:
+
+Caller: [CREATOR], function: name(), txdata: 0x06fdde03, value: 0x0
+
+==== Integer Arithmetic Bugs ====
+SWC ID: 101
+Severity: High
+Contract: MAIN
+Function name: symbol() or link_classic_internal(uint64,int64)
+PC address: 1671
+Estimated Gas Usage: 2362 - 3304
+The arithmetic operator can underflow.
+It is possible to cause an integer overflow or underflow in the arithmetic operation. 
+--------------------
+Initial State:
+
+Account: [ATTACKER], balance: 0x0, nonce:0, storage:{}
+Account: [SOMEGUY], balance: 0x0, nonce:0, storage:{}
+
+Transaction Sequence:
+
+Caller: [CREATOR], function: link_classic_internal(uint64,int64), txdata: 0x95d89b41, value: 0x0
+
+================================================================================================
+End of mythril report

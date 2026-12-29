@@ -1,0 +1,37 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-myth*/
+venv/
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+frontend/.next/
+
+# ---- Local data (SQLite DB, per-run artifacts, logs) ----
+data/
+!data/.gitkeep
+
+# ---- Tool binaries downloaded by scripts/setup.sh ----
+tools/echidna
+tools/medusa/
+tools/solc/*-arm
+tools/solc/*.bin
+tools/solcjs/
+
+# ---- Secrets / local env ----
+.env
+.env.*
+!.env.example
+*private*key*
+*.pem
+
+# ---- OS / editor / misc ----
+.DS_Store
+Thumbs.db
+*.log
+.echidna.tmp

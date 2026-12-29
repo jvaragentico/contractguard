@@ -1,0 +1,19 @@
+SLITHER — STATIC ANALYSIS REPORT
+================================================================================================
+contract : SKUUB  0xf4d55360aa80ee4982e91c7b015fbd37dcceff35
+chain    : polygon
+ran      : 2026-12-18 15:42:51   (0.0s)
+SEVERITY SUMMARY
+------------------------------------------------------------------------------------------------
+   P0  CRITICAL     0
+   P1  HIGH         0
+   P2  MEDIUM       0
+   P3  LOW          0
+   P4  INFO         0
+   ----------------------------------------
+   total              0
+
+source code unavailable (unverified contract); Slither requires Solidity source
+
+================================================================================================
+End of slither report

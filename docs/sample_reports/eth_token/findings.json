@@ -1,0 +1,517 @@
+{
+  "schema": "contractguard.report/v1",
+  "run_id": "20261218-154256-c8",
+  "written": "2026-12-18 15:44 UTC",
+  "chain": "ethereum",
+  "address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+  "contract": {
+    "name": null,
+    "symbol": "TWO",
+    "decimals": 18,
+    "total_supply_raw": 1000000000000000000000000000,
+    "is_verified": true,
+    "is_proxy": false,
+    "proxy_type": null,
+    "implementation": null,
+    "source_provider": "sourcify",
+    "compiler_version": "0.8.23+commit.f704f362",
+    "liquidity_usd": 0,
+    "pairs": []
+  },
+  "summary": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 2,
+    "P3": 0,
+    "P4": 9,
+    "total": 11,
+    "confirmed": 0,
+    "hypotheses": 2,
+    "potential": 0,
+    "informational": 9
+  },
+  "findings": [
+    {
+      "code": "GEN-11",
+      "title": "Mythril SWC-101: The arithmetic operator can underflow. It is possible to cause an integer overflow or unde",
+      "severity": "P2",
+      "confidence": "low",
+      "status": "hypothesis",
+      "category": "general",
+      "module": "E_general",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": "name()",
+      "lines": [],
+      "description": "Symbolic execution (Mythril) reports SWC-101 at PC 1671 in name(): The arithmetic operator can underflow. It is possible to cause an integer overflow or underflow in the arithmetic operation.",
+      "why_matters": "Unchecked arithmetic or truncated math can produce wrong balances.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Use checked math with explicit bounds and normalize decimals.",
+      "evidence": {
+        "tool": "mythril",
+        "swc_id": 101,
+        "severity": "High",
+        "function": "name()",
+        "pc": "1671"
+      },
+      "references": [
+        "tool:mythril",
+        "swc:101"
+      ],
+      "ai_notes": "Status stays hypothesis until the generated test reproduces it on a fork."
+    },
+    {
+      "code": "GEN-11",
+      "title": "Mythril SWC-101: The arithmetic operator can underflow. It is possible to cause an integer overflow or unde",
+      "severity": "P2",
+      "confidence": "low",
+      "status": "hypothesis",
+      "category": "general",
+      "module": "E_general",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": "symbol() or link_classic_internal(uint64,int64)",
+      "lines": [],
+      "description": "Symbolic execution (Mythril) reports SWC-101 at PC 1671 in symbol() or link_classic_internal(uint64,int64): The arithmetic operator can underflow. It is possible to cause an integer overflow or underflow in the arithmetic operation.",
+      "why_matters": "Unchecked arithmetic or truncated math can produce wrong balances.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Use checked math with explicit bounds and normalize decimals.",
+      "evidence": {
+        "tool": "mythril",
+        "swc_id": 101,
+        "severity": "High",
+        "function": "symbol() or link_classic_internal(uint64,int64)",
+        "pc": "1671"
+      },
+      "references": [
+        "tool:mythril",
+        "swc:101"
+      ],
+      "ai_notes": "Status stays hypothesis until the generated test reproduces it on a fork."
+    },
+    {
+      "code": "GEN-14",
+      "title": "Slither pragma: 4 different versions of Solidity are used:",
+      "severity": "P4",
+      "confidence": "high",
+      "status": "info",
+      "category": "general",
+      "module": "",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": null,
+      "lines": [
+        2,
+        4
+      ],
+      "description": "4 different versions of Solidity are used:\n\t- Version constraint >=0.8.4 is used by:\n\t\t->=0.8.4 (@openzeppelin/contracts/interfaces/draft-IERC6093.sol#4)\n\t- Version constraint ^0.8.20 is used by:\n\t\t-^0.8.20 (@openzeppelin/contracts/token/ERC20/ERC20.sol#4)\n\t\t-^0.8.20 (@openzeppelin/contracts/utils/Context.sol#4)\n\t\t-^0.8.20 (contracts/sample.sol#2)\n\t- Version constraint >=0.4.16 is used by:\n\t\t->=0.4.16 (@openzeppelin/contracts/token/ERC20/IERC20.sol#4)\n\t- Version constraint >=0.6.2 is used by:\n\t\t->=0.6.2 (@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)",
+      "why_matters": "Informational observation reported by Slither; not a vulnerability by itself.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Review and address if relevant to the deployment context.",
+      "evidence": {
+        "tool": "slither",
+        "check": "pragma",
+        "impact": "Informational",
+        "confidence": "High",
+        "element_names": [
+          ">=0.8.4",
+          "^0.8.20",
+          "^0.8.20",
+          "^0.8.20",
+          ">=0.4.16",
+          ">=0.6.2"
+        ],
+        "element_types": [
+          "pragma",
+          "pragma",
+          "pragma",
+          "pragma",
+          "pragma",
+          "pragma"
+        ]
+      },
+      "references": [
+        "tool:slither",
+        "slither:pragma"
+      ]
+    },
+    {
+      "code": "GEN-14",
+      "title": "Slither dead-code: Context._contextSuffixLength() (@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be r",
+      "severity": "P4",
+      "confidence": "medium",
+      "status": "info",
+      "category": "general",
+      "module": "",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": "_contextSuffixLength",
+      "lines": [
+        25,
+        26,
+        27
+      ],
+      "description": "Context._contextSuffixLength() (@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed",
+      "why_matters": "Informational observation reported by Slither; not a vulnerability by itself.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Review and address if relevant to the deployment context.",
+      "evidence": {
+        "tool": "slither",
+        "check": "dead-code",
+        "impact": "Informational",
+        "confidence": "Medium",
+        "element_names": [
+          "_contextSuffixLength"
+        ],
+        "element_types": [
+          "function"
+        ]
+      },
+      "references": [
+        "tool:slither",
+        "slither:dead-code"
+      ]
+    },
+    {
+      "code": "GEN-14",
+      "title": "Slither dead-code: ERC20._burn(address,uint256) (@openzeppelin/contracts/token/ERC20/ERC20.sol#229-234) is never used and should ",
+      "severity": "P4",
+      "confidence": "medium",
+      "status": "info",
+      "category": "general",
+      "module": "",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": "_burn",
+      "lines": [
+        229,
+        230,
+        231,
+        232,
+        233,
+        234
+      ],
+      "description": "ERC20._burn(address,uint256) (@openzeppelin/contracts/token/ERC20/ERC20.sol#229-234) is never used and should be removed",
+      "why_matters": "Informational observation reported by Slither; not a vulnerability by itself.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Review and address if relevant to the deployment context.",
+      "evidence": {
+        "tool": "slither",
+        "check": "dead-code",
+        "impact": "Informational",
+        "confidence": "Medium",
+        "element_names": [
+          "_burn"
+        ],
+        "element_types": [
+          "function"
+        ]
+      },
+      "references": [
+        "tool:slither",
+        "slither:dead-code"
+      ]
+    },
+    {
+      "code": "GEN-14",
+      "title": "Slither dead-code: Context._msgData() (@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed",
+      "severity": "P4",
+      "confidence": "medium",
+      "status": "info",
+      "category": "general",
+      "module": "",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": "_msgData",
+      "lines": [
+        21,
+        22,
+        23
+      ],
+      "description": "Context._msgData() (@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed",
+      "why_matters": "Informational observation reported by Slither; not a vulnerability by itself.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Review and address if relevant to the deployment context.",
+      "evidence": {
+        "tool": "slither",
+        "check": "dead-code",
+        "impact": "Informational",
+        "confidence": "Medium",
+        "element_names": [
+          "_msgData"
+        ],
+        "element_types": [
+          "function"
+        ]
+      },
+      "references": [
+        "tool:slither",
+        "slither:dead-code"
+      ]
+    },
+    {
+      "code": "GEN-14",
+      "title": "Slither solc-version: Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)",
+      "severity": "P4",
+      "confidence": "high",
+      "status": "info",
+      "category": "general",
+      "module": "",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": null,
+      "lines": [
+        2,
+        4
+      ],
+      "description": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (@openzeppelin/contracts/token/ERC20/ERC20.sol#4)\n\t- ^0.8.20 (@openzeppelin/contracts/utils/Context.sol#4)\n\t- ^0.8.20 (contracts/sample.sol#2)",
+      "why_matters": "Informational observation reported by Slither; not a vulnerability by itself.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Review and address if relevant to the deployment context.",
+      "evidence": {
+        "tool": "slither",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High",
+        "element_names": [
+          "^0.8.20",
+          "^0.8.20",
+          "^0.8.20"
+        ],
+        "element_types": [
+          "pragma",
+          "pragma",
+          "pragma"
+        ]
+      },
+      "references": [
+        "tool:slither",
+        "slither:solc-version"
+      ]
+    },
+    {
+      "code": "GEN-14",
+      "title": "Slither solc-version: Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)",
+      "severity": "P4",
+      "confidence": "high",
+      "status": "info",
+      "category": "general",
+      "module": "",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": null,
+      "lines": [
+        4
+      ],
+      "description": "Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- DataLocationChangeInInternalOverride\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- SignedImmutables.\nIt is used by:\n\t- >=0.8.4 (@openzeppelin/contracts/interfaces/draft-IERC6093.sol#4)",
+      "why_matters": "Informational observation reported by Slither; not a vulnerability by itself.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Review and address if relevant to the deployment context.",
+      "evidence": {
+        "tool": "slither",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High",
+        "element_names": [
+          ">=0.8.4"
+        ],
+        "element_types": [
+          "pragma"
+        ]
+      },
+      "references": [
+        "tool:slither",
+        "slither:solc-version"
+      ]
+    },
+    {
+      "code": "GEN-14",
+      "title": "Slither solc-version: Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)",
+      "severity": "P4",
+      "confidence": "high",
+      "status": "info",
+      "category": "general",
+      "module": "",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": null,
+      "lines": [
+        4
+      ],
+      "description": "Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- MissingEscapingInFormatting\n\t- ArraySliceDynamicallyEncodedBaseType\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow.\nIt is used by:\n\t- >=0.6.2 (@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)",
+      "why_matters": "Informational observation reported by Slither; not a vulnerability by itself.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Review and address if relevant to the deployment context.",
+      "evidence": {
+        "tool": "slither",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High",
+        "element_names": [
+          ">=0.6.2"
+        ],
+        "element_types": [
+          "pragma"
+        ]
+      },
+      "references": [
+        "tool:slither",
+        "slither:solc-version"
+      ]
+    },
+    {
+      "code": "GEN-14",
+      "title": "Slither solc-version: Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)",
+      "severity": "P4",
+      "confidence": "high",
+      "status": "info",
+      "category": "general",
+      "module": "",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": null,
+      "lines": [
+        4
+      ],
+      "description": "Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor_0.4.x\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ExpExponentCleanup\n\t- NestedArrayFunctionCallDecoder\n\t- ZeroFunctionSelector.\nIt is used by:\n\t- >=0.4.16 (@openzeppelin/contracts/token/ERC20/IERC20.sol#4)",
+      "why_matters": "Informational observation reported by Slither; not a vulnerability by itself.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Review and address if relevant to the deployment context.",
+      "evidence": {
+        "tool": "slither",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High",
+        "element_names": [
+          ">=0.4.16"
+        ],
+        "element_types": [
+          "pragma"
+        ]
+      },
+      "references": [
+        "tool:slither",
+        "slither:solc-version"
+      ]
+    },
+    {
+      "code": "GEN-14",
+      "title": "Slither too-many-digits: Token.constructor() (contracts/sample.sol#7-9) uses literals with too many digits:",
+      "severity": "P4",
+      "confidence": "medium",
+      "status": "info",
+      "category": "general",
+      "module": "",
+      "contract_address": "0xefca9c47633b5b85bafa28c75c9b273e00dc09f7",
+      "function_name": "constructor",
+      "lines": [
+        7,
+        8,
+        9
+      ],
+      "description": "Token.constructor() (contracts/sample.sol#7-9) uses literals with too many digits:\n\t- _mint(msg.sender,1000000000 * 10 ** decimals()) (contracts/sample.sol#8)",
+      "why_matters": "Informational observation reported by Slither; not a vulnerability by itself.",
+      "preconditions": "",
+      "tx_sequence": "",
+      "economic_impact": "",
+      "expected": "",
+      "observed": "",
+      "remediation": "Review and address if relevant to the deployment context.",
+      "evidence": {
+        "tool": "slither",
+        "check": "too-many-digits",
+        "impact": "Informational",
+        "confidence": "Medium",
+        "element_names": [
+          "constructor",
+          "_mint(msg.sender,1000000000 * 10 ** decimals())"
+        ],
+        "element_types": [
+          "function",
+          "node"
+        ]
+      },
+      "references": [
+        "tool:slither",
+        "slither:too-many-digits"
+      ]
+    }
+  ],
+  "tests": [],
+  "tools": [
+    {
+      "tool": "slither",
+      "command": "/home/max/contractguard/.venv/bin/slither contracts/sample.sol --solc /home/max/contractguard/tools/solc/solc-0.8.33-arm --json /home/max/contractguard/data/runs/20261218-154256-c8/slither/slither.json",
+      "status": "ok",
+      "duration_ms": 193,
+      "output_path": "/home/max/contractguard/data/runs/20261218-154256-c8/slither/slither.log",
+      "summary": {
+        "detectors": 9,
+        "solc": "native solc 0.8.33"
+      }
+    },
+    {
+      "tool": "mythril",
+      "command": "/home/max/contractguard/.venv-myth2/bin/myth analyze -f /home/max/contractguard/data/runs/20261218-154256-c8/mythril/runtime.bin --bin-runtime -o text --execution-timeout 90",
+      "status": "ok",
+      "duration_ms": 94423,
+      "output_path": "/home/max/contractguard/data/runs/20261218-154256-c8/mythril/mythril_report.txt",
+      "summary": {
+        "issues": 2
+      }
+    },
+    {
+      "tool": "foundry",
+      "status": "skipped",
+      "summary": {
+        "reason": "no supported finding"
+      }
+    },
+    {
+      "tool": "echidna",
+      "status": "skipped",
+      "summary": {}
+    }
+  ],
+  "ai": {
+    "provider": "heuristic (deterministic, no external model)",
+    "summary": "11 findings: 0 confirmed, 2 hypotheses, 0 potential risks. Confidence was not promoted by AI.",
+    "invariants": []
+  },
+  "sections": [
+    "confirmed",
+    "hypothesis",
+    "potential",
+    "info"
+  ]
+}

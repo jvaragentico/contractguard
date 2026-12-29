@@ -1,0 +1,105 @@
+P0 — CRITICAL
+================================================================================================
+run      : 20261218-154109-c7
+written  : 2026-12-18 15:42 UTC
+token    : SKUUB  0xf4d55360aa80ee4982e91c7b015fbd37dcceff35
+chain    : polygon
+link     : https://polygonscan.com/address/0xf4d55360aa80ee4982e91c7b015fbd37dcceff35
+
+P0 — CRITICAL  (1)
+
+1) [P0] CRITICAL — Pair balance exceeds total supply (reflection rate broken)
+
+   chain        : polygon
+   token        : SKUUB  0xf4d55360aa80ee4982e91c7b015fbd37dcceff35
+   liquidity    : $1   |   tier: 2 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : TOK-01 — Reflection accounting: reflected/actual balance conversion (catalog default P0)
+   confidence   : confirmed
+   function     : balanceOf
+   balanceOf(pair) = 2,882,553,512,260.7427 is larger than totalSupply = 10,000,000,000.0000.
+   The reflected-to-actual conversion is wrong: the pair claims more of the token than
+   exists, and one sync() bakes that phantom reserve into the pool.
+   why it matters: A _rOwned/_rTotal split token where a public path converts in the wrong
+   direction (raw vs scaled) or where an outsider can move _tTotal without holding a balance;
+   balanceOf(pair) > totalSupply() is the smoking gun.
+   fix: Convert through one function pair (tokenFromReflection/reflectionFromToken) with
+   rounding that always favours the protocol, and require _rOwned[account] <= _rTotal.
+   preconditions: Token exposes a public accounting path whose reflected/actual conversion
+   can drift (e.g. _rOwned/_rTotal split) and a V2 pair holds the token.
+   sequence: 1. Read token.balanceOf(pair) -> 2,882,553,512,260.7427; 2. call pair.sync() ->
+   reserves snap to balanceOf(pair) and the phantom balance becomes the price; 3. swap/skim
+   against the pool.
+   expected: balanceOf(pair) <= totalSupply() | observed:
+   balanceOf(pair)=2,882,553,512,260.7427 > totalSupply=10,000,000,000.0000
+   ai note: Confirmed by direct on-chain evidence; AI note adds no new claims.
+   evidence:
+     pool = 0x28f0c7b42740f7534cf984d027bfce7207d5e1bf
+     dex = quickswap
+     reserve_in_usd = 0.5166516928190045
+     recorded_reserve_raw = 288255351226074274452
+     token_balance_raw = 288255351226074274452
+     total_supply_raw = 1000000000000000000
+     recorded_reserve = 2,882,553,512,260.7427
+     token_balance = 2,882,553,512,260.7427
+     total_supply = 10,000,000,000.0000
+     pair_functions.sync = True
+     pair_functions.skim = True
+     pair_functions.swap = True
+     pair_functions.mint = True
+     pair_functions.burn = True
+     pair_functions.getReserves = True
+     liquidity_readable = True
+     token_side_usd = 0.0
+     gap_bps = 0.0
+     gap_tokens = 0.0
+     reflection_source = False
+     source_lines = []
+
+P2 — MEDIUM  (1)
+
+2) [P2] MEDIUM — Mythril SWC-101: The arithmetic operator can underflow. It is possible to cause an integer overflow or unde
+
+   chain        : polygon
+   token        : SKUUB  0xf4d55360aa80ee4982e91c7b015fbd37dcceff35
+   liquidity    : $1   |   tier: 2 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-11 — Integer / precision error (catalog default P2)
+   confidence   : hypothesis (low)
+   function     : transfer(address,uint256) or many_msg_babbage(bytes1)
+   Symbolic execution (Mythril) reports SWC-101 at PC 923 in transfer(address,uint256) or
+   many_msg_babbage(bytes1): The arithmetic operator can underflow. It is possible to cause
+   an integer overflow or underflow in the arithmetic operation.
+   why it matters: Unchecked arithmetic or truncated math can produce wrong balances.
+   fix: Use checked math with explicit bounds and normalize decimals.
+   ai note: Status stays hypothesis until the generated test reproduces it on a fork.
+   evidence:
+     tool = mythril
+     swc_id = 101
+     severity = High
+     function = transfer(address,uint256) or many_msg_babbage(bytes1)
+     pc = 923
+
+P3 — LOW  (1)
+
+3) [P3] LOW — Mythril SWC-115: Use of tx.origin as a part of authorization control. The tx.origin environment variable ha
+
+   chain        : polygon
+   token        : SKUUB  0xf4d55360aa80ee4982e91c7b015fbd37dcceff35
+   liquidity    : $1   |   tier: 2 (0 = lending reserve, 1 = oracle-priced, 2 = dex token)
+   rule         : GEN-10 — tx.origin authorization (catalog default P3)
+   confidence   : hypothesis (low)
+   function     : transfer(address,uint256) or many_msg_babbage(bytes1)
+   Symbolic execution (Mythril) reports SWC-115 at PC 837 in transfer(address,uint256) or
+   many_msg_babbage(bytes1): Use of tx.origin as a part of authorization control. The
+   tx.origin environment variable has been found to influence a control flow decision. Note
+   that using tx.origin as a security control might cause a situation where a user
+   inadvertently authorizes a smart contract to perform an action on their behalf. It is
+   recommended to use msg.sender instead.
+   why it matters: tx.origin authorization is phishable through an intermediate contract.
+   fix: Use msg.sender for authorization.
+   ai note: Status stays hypothesis until the generated test reproduces it on a fork.
+   evidence:
+     tool = mythril
+     swc_id = 115
+     severity = Low
+     function = transfer(address,uint256) or many_msg_babbage(bytes1)
+     pc = 837

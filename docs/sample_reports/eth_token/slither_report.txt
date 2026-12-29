@@ -1,0 +1,71 @@
+SLITHER — STATIC ANALYSIS REPORT
+================================================================================================
+contract : TWO  0xefca9c47633b5b85bafa28c75c9b273e00dc09f7
+chain    : ethereum
+ran      : 2026-12-18 15:44:45   (0.2s)
+SEVERITY SUMMARY
+------------------------------------------------------------------------------------------------
+   P0  CRITICAL     0
+   P1  HIGH         0
+   P2  MEDIUM       0
+   P3  LOW          0
+   P4  INFO         9
+   ----------------------------------------
+   total              9
+
+1) pragma  [Informational/High]  @openzeppelin/contracts/interfaces/draft-IERC6093.sol:4
+   4 different versions of Solidity are used:
+   	- Version constraint >=0.8.4 is used by:
+   		->=0.8.4 (@openzeppelin/contracts/interfaces/draft-IERC6093.sol#4)
+   	- Version constraint ^0.8.20 is used by:
+   		-^0.8.20 (@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+   		-^0.8.20 (@openzeppelin/contracts/utils/Context.sol#4)
+
+2) dead-code  [Informational/Medium]  @openzeppelin/contracts/utils/Context.sol:25,26
+   Context._contextSuffixLength() (@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+
+3) dead-code  [Informational/Medium]  @openzeppelin/contracts/token/ERC20/ERC20.sol:229,230
+   ERC20._burn(address,uint256) (@openzeppelin/contracts/token/ERC20/ERC20.sol#229-234) is never used and should be removed
+
+4) dead-code  [Informational/Medium]  @openzeppelin/contracts/utils/Context.sol:21,22
+   Context._msgData() (@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+
+5) solc-version  [Informational/High]  @openzeppelin/contracts/token/ERC20/ERC20.sol:4
+   Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+   	- VerbatimInvalidDeduplication
+   	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+   	- MissingSideEffectsOnSelectorAccess.
+   It is used by:
+   	- ^0.8.20 (@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+
+6) solc-version  [Informational/High]  @openzeppelin/contracts/interfaces/draft-IERC6093.sol:4
+   Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+   	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+   	- MissingSideEffectsOnSelectorAccess
+   	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+   	- DirtyBytesArrayToStorage
+   	- DataLocationChangeInInternalOverride
+
+7) solc-version  [Informational/High]  @openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol:4
+   Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+   	- MissingSideEffectsOnSelectorAccess
+   	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+   	- DirtyBytesArrayToStorage
+   	- NestedCalldataArrayAbiReencodingSizeValidation
+   	- ABIDecodeTwoDimensionalArrayMemory
+
+8) solc-version  [Informational/High]  @openzeppelin/contracts/token/ERC20/IERC20.sol:4
+   Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+   	- DirtyBytesArrayToStorage
+   	- ABIDecodeTwoDimensionalArrayMemory
+   	- KeccakCaching
+   	- EmptyByteArrayCopy
+   	- DynamicArrayCleanup
+
+9) too-many-digits  [Informational/Medium]  contracts/sample.sol:7,8
+   Token.constructor() (contracts/sample.sol#7-9) uses literals with too many digits:
+   	- _mint(msg.sender,1000000000 * 10 ** decimals()) (contracts/sample.sol#8)
+
+
+================================================================================================
+End of slither report

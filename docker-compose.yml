@@ -1,0 +1,64 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cg
+      POSTGRES_PASSWORD: cg
+      POSTGRES_DB: contractguard
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cg -d contractguard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      CG_DATABASE_URL: postgresql+psycopg://cg:cg@db:5432/contractguard
+      CG_DATA_DIR: /data
+      CG_INLINE_WORKER: "0"
+      CG_REDIS_URL: redis://redis:6379/0
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--app-dir", "/app/backend"]
+    ports: ["8000:8000"]
+    volumes: ["cgdata:/data"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      CG_DATABASE_URL: postgresql+psycopg://cg:cg@db:5432/contractguard
+      CG_DATA_DIR: /data
+      CG_REDIS_URL: redis://redis:6379/0
+      PYTHONPATH: /app/backend
+    command: ["python", "-m", "app.worker"]
+    volumes: ["cgdata:/data"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  cgdata:

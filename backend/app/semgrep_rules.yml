@@ -1,0 +1,26 @@
+rules:
+  - id: cg-tx-origin
+    languages: [solidity]
+    message: "Semgrep: tx.origin used; authorization via tx.origin is phishable."
+    severity: WARNING
+    pattern-regex: 'tx\.origin'
+  - id: cg-delegatecall
+    languages: [solidity]
+    message: "Semgrep: delegatecall found; verify target trust and storage layout."
+    severity: WARNING
+    pattern-regex: '\.delegatecall\s*\('
+  - id: cg-ecrecover
+    languages: [solidity]
+    message: "Semgrep: ecrecover found; verify nonce, chainid, domain and malleability checks."
+    severity: WARNING
+    pattern-regex: 'ecrecover\s*\('
+  - id: cg-unchecked-call
+    languages: [solidity]
+    message: "Semgrep: low-level .call found; verify success flag is checked."
+    severity: INFO
+    pattern-regex: '\.call(\.value)?\{?'
+  - id: cg-timestamp
+    languages: [solidity]
+    message: "Semgrep: block.timestamp comparison found; check tolerance windows."
+    severity: INFO
+    pattern-regex: 'block\.timestamp'
