@@ -263,9 +263,17 @@ if config.DB_URL.startswith("sqlite"):
     @_sa_event.listens_for(engine, "connect")
     def _sqlite_pragmas(dbapi_conn, _rec):
         cur = dbapi_conn.cursor()
-        cur.execute("PRAGMA journal_mode=WAL")
-        cur.execute("PRAGMA busy_timeout=30000")
-        cur.close()
+        try:
+            # busy_timeout first, so the WAL switch waits for a busy DB instead of failing
+            cur.execute("PRAGMA busy_timeout=30000")
+            try:
+                cur.execute("PRAGMA journal_mode=WAL")
+            except Exception:
+                # transient lock (e.g. SQLite on a Windows-mounted drive under concurrency):
+                # keep the current journal mode instead of failing the request
+                pass
+        finally:
+            cur.close()
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False, future=True)
 
 
